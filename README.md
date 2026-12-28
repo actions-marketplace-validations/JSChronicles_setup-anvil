@@ -56,7 +56,7 @@ Choose an exact version for reproducible workflow runs:
 ```yaml
 - uses: JSChronicles/setup-anvil@v0
   with:
-    anvil-version: '0.35.1'
+    anvil-version: '0.45.0'
 ```
 
 Set `anvil-version: latest` explicitly to document the default behavior. The
@@ -70,7 +70,7 @@ optional override is available for older Anvil releases or unusual runners:
 ```yaml
 - uses: JSChronicles/setup-anvil@v0
   with:
-    anvil-version: '0.35.1'
+    anvil-version: '0.45.0'
     python-version: '3.14'
 ```
 
@@ -101,7 +101,7 @@ name = "acme-security-anvil"
 version = "1.0.0"
 requires-python = ">=3.12"
 dependencies = [
-  "anvil==0.35.1",
+  "anvil==0.45.0",
 ]
 
 [project.optional-dependencies]
@@ -145,7 +145,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: JSChronicles/setup-anvil@v0
         with:
-          anvil-version: '0.35.1'
+          anvil-version: '0.45.0'
       - run: anvil validate --config-file anvil.yaml
       - run: anvil run --config-file anvil.yaml
 ```
@@ -184,7 +184,7 @@ authoritative for discovery and validation.
 
 For stock components, a stock provider with a same-named Anvil extra activates
 that extra, such as `anvil[gcp]`. Providers included in base Anvil, such as AWS
-in Anvil 0.35.1, require no additional operation.
+in Anvil 0.45.0, require no additional operation.
 
 For plugin providers, a provider name activates an extra only when the same
 normalized extra name is explicitly advertised by the checked-out project or an
@@ -273,4 +273,13 @@ fails if generated output differs from source.
 
 ## License
 
-MIT
+setup-anvil is licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or [https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0))
+- MIT license ([LICENSE-MIT](LICENSE-MIT) or [https://opensource.org/licenses/MIT](https://opensource.org/licenses/MIT))
+
+at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted
+for inclusion in Setup Anvil by you, as defined in the Apache-2.0 license,
+shall be dually licensed as above, without any additional terms or conditions.
